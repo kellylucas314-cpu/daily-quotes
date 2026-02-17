@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Inspiration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: 24px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .greeting {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 120px;
+            color: rgba(102, 126, 234, 0.1);
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            line-height: 1.5;
+            color: #2d3748;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #667eea;
+            letter-spacing: 1px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .saved-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            font-size: 14px;
+            color: #667eea;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .saved-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .favorites-link {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .favorites-link:hover {
+            opacity: 1;
+        }
+
+        .favorites-count {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .quote-card {
+                padding: 36px 28px;
+            }
+            .quote-text {
+                font-size: 22px;
+            }
+            .quote-card::before {
+                font-size: 80px;
+                top: 10px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="favorites.html" class="favorites-link" id="favoritesLink" style="display: none;">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+        Favorites <span class="favorites-count" id="favCount">0</span>
+    </a>
+
+    <div class="container">
+        <p class="greeting" id="greeting">Good morning, Kelly</p>
+        
+        <div class="quote-card">
+            <p class="quote-text" id="quoteText">Loading inspiration...</p>
+            <p class="quote-author" id="quoteAuthor"></p>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" id="newQuoteBtn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                New Quote
+            </button>
+            <button class="btn btn-secondary" id="saveBtn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                Save
+            </button>
+        </div>
+    </div>
+
+    <div class="saved-indicator" id="savedIndicator">
+        ✓ Saved to favorites
+    </div>
+
+    <script>
+        const quotes = [
+            { text: "She believed she could, so she did.", author: "R.S. Grey" },
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis" },
+            { text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", author: "Ralph Waldo Emerson" },
+            { text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+            { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+            { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+            { text: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" },
+            { text: "The only impossible journey is the one you never begin.", author: "Tony Robbins" },
+            { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+            { text: "What you get by achieving your goals is not as important as what you become by achieving your goals.", author: "Zig Ziglar" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+            { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+            { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+            { text: "You can do hard things.", author: "Glennon Doyle" },
+            { text: "Start where you are. Use what you have. Do what you can.", author: "Arthur Ashe" },
+            { text: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'", author: "Mary Anne Radmacher" },
+            { text: "The comeback is always stronger than the setback.", author: "Unknown" },
+            { text: "You are allowed to be both a masterpiece and a work in progress simultaneously.", author: "Sophia Bush" },
+            { text: "Be the change you wish to see in the world.", author: "Mahatma Gandhi" },
+            { text: "The wound is the place where the Light enters you.", author: "Rumi" },
+            { text: "You were given this life because you are strong enough to live it.", author: "Unknown" },
+            { text: "Rock bottom became the solid foundation on which I rebuilt my life.", author: "J.K. Rowling" },
+            { text: "Sometimes the bravest thing you can do is ask for help.", author: "Unknown" },
+            { text: "Your current situation is not your final destination.", author: "Unknown" },
+            { text: "Progress, not perfection.", author: "Recovery Saying" },
+            { text: "One day at a time.", author: "Recovery Saying" },
+            { text: "What's meant for you will not pass you by.", author: "Unknown" }
+        ];
+
+        let currentQuote = null;
+
+        function getGreeting() {
+            const hour = new Date().getHours();
+            if (hour < 12) return "Good morning, Kelly";
+            if (hour < 17) return "Good afternoon, Kelly";
+            return "Good evening, Kelly";
+        }
+
+        function getDailyQuote() {
+            // Use the date as a seed for consistent daily quote
+            const today = new Date();
+            const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+            const index = seed % quotes.length;
+            return quotes[index];
+        }
+
+        function getRandomQuote() {
+            const index = Math.floor(Math.random() * quotes.length);
+            return quotes[index];
+        }
+
+        function displayQuote(quote) {
+            currentQuote = quote;
+            document.getElementById('quoteText').textContent = quote.text;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        function getFavorites() {
+            return JSON.parse(localStorage.getItem('favoriteQuotes') || '[]');
+        }
+
+        function saveFavorite() {
+            if (!currentQuote) return;
+            
+            const favorites = getFavorites();
+            const exists = favorites.some(q => q.text === currentQuote.text);
+            
+            if (!exists) {
+                favorites.push(currentQuote);
+                localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
+                updateFavoritesCount();
+                
+                const indicator = document.getElementById('savedIndicator');
+                indicator.classList.add('show');
+                setTimeout(() => indicator.classList.remove('show'), 2000);
+            }
+        }
+
+        function updateFavoritesCount() {
+            const favorites = getFavorites();
+            const link = document.getElementById('favoritesLink');
+            const count = document.getElementById('favCount');
+            
+            if (favorites.length > 0) {
+                link.style.display = 'flex';
+                count.textContent = favorites.length;
+            }
+        }
+
+        // Initialize
+        document.getElementById('greeting').textContent = getGreeting();
+        displayQuote(getDailyQuote());
+        updateFavoritesCount();
+
+        document.getElementById('newQuoteBtn').addEventListener('click', () => {
+            displayQuote(getRandomQuote());
+        });
+
+        document.getElementById('saveBtn').addEventListener('click', saveFavorite);
+    </script>
+</body>
+</html>
